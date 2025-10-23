@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>23 - 10 - 2025</title>
+</head>
+
+<body>
+    <h1>Print 3 digit palindrome number</h1>
+    <input type="number" id="numberInput" placeholder="Enter a 3-digit number" />
+    <button onclick="printThreeDigitNumber()">Print Number</button>
+    <p id="output"></p>
+    <script>
+        function printThreeDigitNumber() {
+            let num = document.getElementById('numberInput').value;
+            let res = '';
+            let org = num;
+            let rev = 0;
+            let temp = num;
+            
+            while (temp > 0) {
+                let digit = temp % 10;
+                rev = rev * 10 + digit;
+                temp = parseInt(temp / 10);
+            }
+            
+            if (num == rev) {
+                res = org + " is a palindrome number.";
+            } else {
+                res = org + " is not a palindrome number.";
+            }
+            document.getElementById('output').innerText = res;
+        }
+    </script>
+
+    <h1>Prime numbers within the range [ex 1 to 20]</h1>
+    Start : <input type="number" id="rangeInput" placeholder="Enter the first number" /><br><br>
+    End : <input type="number" id="rangeEndInput" placeholder="Enter the last number" /><br><br>
+
+    <button onclick="printPrimeNumbers()">Print Prime Numbers</button>
+    <p id="primeOutput"></p>
+    <script>
+        function printPrimeNumbers() {
+            let start = parseInt(document.getElementById('rangeInput').value);
+            let end = parseInt(document.getElementById('rangeEndInput').value);
+            let primes = "";
+            
+            for (let num = start; num <= end; num++) {
+                if (num < 2) continue;
+                let isPrime = true;
+                
+                for (let i = 2; i <= Math.sqrt(num); i++) {
+                    if (num % i === 0) {
+                        isPrime = false;
+                        break;
+                    }
+                }
+                
+                if (isPrime) {
+                    primes += num + " ";
+                }
+            }
+            
+            if (primes === "") {
+                document.getElementById('primeOutput').innerText = "No prime numbers found in the given range.";
+            } else {
+                document.getElementById('primeOutput').innerText = "Prime numbers between " + start + " and " + end + " are: " + primes;
+            }
+        }
+    </script>
+
+    <h1>GCD of any two numbers</h1>
+    First Number : <input type="number" id="gcdInput1" placeholder="Enter the first number" /><br><br>
+    Second Number : <input type="number" id="gcdInput2" placeholder="Enter the second number" /><br><br>
+    <button onclick="calculateGCD()">Calculate GCD</button>
+    <p id="gcdOutput"></p>
+    <script>
+        function calculateGCD() {
+            let num1 = parseInt(document.getElementById('gcdInput1').value);
+            let num2 = parseInt(document.getElementById('gcdInput2').value);
+            let a = num1;
+            let b = num2;
+            
+            while (b != 0) {
+                let temp = b;
+                b = a % b;
+                a = temp;
+            }
+            
+            document.getElementById('gcdOutput').innerText = "GCD of " + num1 + " and " + num2 + " is: " + a;
+        }
+    </script>
+
+    <h1>Form using option, inputbox, date</h1>
+    <form onsubmit="return handleFormSubmit()">
+        Name: <input type="text" id="name" placeholder="Enter your name" /><br><br>
+        Date of Birth: <input type="date" id="dob" /><br><br> 
+        Your interest: <select id="options">
+            <option value="">--Select an option--</option>
+            <option value="Coding">Coding</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Sleeping">Sleeping</option>
+        </select><br><br>
+        <input type="submit" value="Submit" />
+    </form>
+    <p id="res"></p>
+
+    <script>
+        function handleFormSubmit() {
+            var interest = document.getElementById("options").value;
+            var name = document.getElementById("name").value;
+            var dob = document.getElementById("dob").value;
+            
+            if (name && dob && interest) {
+                document.getElementById("res").innerText = "Name: " + name + ", Date of Birth: " + dob + ", Interest: " + interest;
+            } else {
+                document.getElementById("res").innerText = "Please fill in all fields.";
+            }
+            return false; 
+        }
+    </script>
+</body>
+
+</html>
